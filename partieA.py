@@ -1,21 +1,29 @@
-def generate(genome, position):
+"""
+Partie A : toutes les séquences de longueur n, sans restriction
+"""
+
+from outils import demander_entier, afficher_resultat
+
+ALPHABET = "ACGT"
+
+def generate(genome, position, resultats):
     # Cas de base : la séquence est terminée
     if position == len(genome):
-        for i in range(len(genome)):
-            print(genome[i], end="")
-        print()
+        resultats.append("".join(genome))
         return
 
-    # Cas récursif : insérer les quatre valeurs possibles : 0, 1, 2 et 3
-    for i in range(4):
-        genome[position] = i
-        generate(genome, position + 1)
+    # Cas récursif : insérer les quatre lettres possibles
+    for lettre in ALPHABET:
+        genome[position] = lettre
+        generate(genome, position + 1, resultats)
 
+def ensemble_A(n):
+    resultats = []
+    generate([""] * n, 0, resultats)
+    formule = 4 ** n  # 4 choix pour chacune des n positions
+    return resultats, formule
 
-n = 5
-genome = [0] * n
-generate(genome, 0)
-
-"""
-partie A --> générer toutes les séquences pour n dans l'alphabet {a, t, c, g} soit {1, 2, 3, 4}
-"""
+if __name__ == "__main__":
+    n = demander_entier("n = ")
+    liste, formule = ensemble_A(n)
+    afficher_resultat("A", liste, formule, n)

@@ -1,21 +1,28 @@
-def generate(genome, position):
+"""
+Partie B : séquences de longueur n ne contenant pas la lettre A
+"""
+from outils import demander_entier, afficher_resultat
+
+ALPHABET = "CGT"  # on retire A de l'alphabet
+
+def generate(genome, position, resultats):
     # Cas de base : la séquence est terminée
     if position == len(genome):
-        for i in range(len(genome)):
-            print(genome[i], end="")
-        print()
+        resultats.append("".join(genome))
         return
 
-    # Cas récursif : insérer les quatre valeurs possibles : 0, 1, 2 et 3
-    for i in range(1,4):
-        genome[position] = i
-        generate(genome, position + 1)
+    # Cas récursif : insérer les trois lettres autorisées
+    for lettre in ALPHABET:
+        genome[position] = lettre
+        generate(genome, position + 1, resultats)
 
+def ensemble_B(n):
+    resultats = []
+    generate([""] * n, 0, resultats)
+    formule = 3 ** n  # 3 choix pour chacune des n positions
+    return resultats, formule
 
-n = 5
-genome = [0] * n
-generate(genome, 0)
-
-"""
-partie B --> générer toutes les séquences pour n dans l'alphabet {c, g, t} soit {2, 3, 4}, sans le a.
-"""
+if __name__ == "__main__":
+    n = demander_entier("n = ")
+    liste, formule = ensemble_B(n)
+    afficher_resultat("B", liste, formule, n)
