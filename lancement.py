@@ -4,8 +4,8 @@ from partieB import ensemble_B
 from partieC import ensemble_C
 from partieD import ensemble_D
 from partieE import ensemble_E
-#from partieF import ensemble_F
-#from partieG import ensemble_G
+from partieF import ensemble_F
+from partieG import ensemble_G
 
 ENSEMBLES = {
     "A": ensemble_A,
@@ -13,8 +13,8 @@ ENSEMBLES = {
     "C": ensemble_C,
     "D": ensemble_D,
     "E": ensemble_E,
-    #"F": ensemble_F,
-    #"G": ensemble_G,
+    #"F": ensemble_F, il ne faut pas les lancer 
+    #"G": ensemble_G, les lancer séparemment 
 }
 
 def lancer_n(nom):
@@ -23,7 +23,7 @@ def lancer_n(nom):
     liste, formule = ENSEMBLES[nom](n)
     afficher_resultat(nom, liste, formule, n)
 
-"""
+
 def lancer_F():
     # F : rien à demander, n = 10 est fixé
     liste, formule = ensemble_F()
@@ -38,15 +38,15 @@ def lancer_G():
         k = demander_entier("k = ")
     liste, formule = ensemble_G(n, k)
     afficher_resultat("G", liste, formule, n)
-"""
+
 
 def lancer(nom):
     # Point d'entrée : lance la bonne partie selon la lettre
     if nom in ENSEMBLES:
         lancer_n(nom)
-    #elif nom == "F":
-        #lancer_F()
-    #elif nom == "G":
-        #lancer_G()
+    elif nom == "F":
+        lancer_F()
+    elif nom == "G":
+        lancer_G()
     else:
         print("Choix invalide.")
