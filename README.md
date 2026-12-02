@@ -27,7 +27,7 @@ Le programme utilise principalement la récursion pour construire les séquences
 Le projet est organisé en plusieurs fichiers Python :
 
 ```text
-projet/
+projet-maths/
 │
 ├── main.py
 ├── lancement.py

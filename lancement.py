@@ -13,8 +13,6 @@ ENSEMBLES = {
     "C": ensemble_C,
     "D": ensemble_D,
     "E": ensemble_E,
-    #"F": ensemble_F, il ne faut pas les lancer 
-    #"G": ensemble_G, les lancer séparemment 
 }
 
 def lancer_n(nom):
