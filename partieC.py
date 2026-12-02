@@ -25,8 +25,3 @@ def ensemble_C(n):
     # 2^n = (nb pair) - (nb impair) (développement de (3+1)^n et (3-1)^n)
     formule = (4 ** n - 2 ** n) // 2
     return resultats, formule
-
-if __name__ == "__main__":
-    n = demander_entier("n = ")
-    liste, formule = ensemble_C(n)
-    afficher_resultat("C", liste, formule, n)

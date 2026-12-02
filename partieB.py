@@ -21,8 +21,3 @@ def ensemble_B(n):
     generate([""] * n, 0, resultats)
     formule = 3 ** n  # 3 choix pour chacune des n positions
     return resultats, formule
-
-if __name__ == "__main__":
-    n = demander_entier("n = ")
-    liste, formule = ensemble_B(n)
-    afficher_resultat("B", liste, formule, n)

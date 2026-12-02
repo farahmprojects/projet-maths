@@ -22,8 +22,3 @@ def ensemble_A(n):
     generate([""] * n, 0, resultats)
     formule = 4 ** n  # 4 choix pour chacune des n positions
     return resultats, formule
-
-if __name__ == "__main__":
-    n = demander_entier("n = ")
-    liste, formule = ensemble_A(n)
-    afficher_resultat("A", liste, formule, n)
